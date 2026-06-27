@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v6.4.6"><!-- Filled at runtime by theme.ts to match the current background colour --><meta name="theme-color" content=""><link rel="icon" href="/favicon.ico" type="image/svg+xml"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml"><!-- SEO injected per layout --><!-- Core --> <title>Configuring Lipi - Meanderings</title> <meta name="description" content="A field-by-field guide to lipi.config.ts and what each setting changes in the published site."> <link rel="canonical" href="https://eyingxuan.github.io/posts/configuring-lipi/">  <!-- Open Graph --> <meta property="og:title" content="Configuring Lipi - Meanderings"> <meta property="og:description" content="A field-by-field guide to lipi.config.ts and what each setting changes in the published site."> <meta property="og:url" content="https://eyingxuan.github.io/posts/configuring-lipi/"> <meta property="og:site_name" content="Meanderings"> <meta property="og:type" content="article"> <meta property="og:image" content="https://eyingxuan.github.io/og/posts//configuring-lipi.png"> <meta property="article:published_time" content="2026-05-24T00:00:00.000Z"> <meta property="article:tag" content="configuration"><meta property="article:tag" content="guide"><meta property="article:tag" content="setup"> <!-- Twitter / X --> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Configuring Lipi - Meanderings"> <meta name="twitter:description" content="A field-by-field guide to lipi.config.ts and what each setting changes in the published site."> <meta name="twitter:image" content="https://eyingxuan.github.io/og/posts//configuring-lipi.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Configuring Lipi","description":"A field-by-field guide to lipi.config.ts and what each setting changes in the published site.","datePublished":"2026-05-24T00:00:00.000Z","dateModified":"2026-05-24T00:00:00.000Z","url":"/posts/configuring-lipi","author":{"@type":"Person","name":"Yingxuan Eng"}}</script><!-- Additional per-page head tags --><!-- Theme init runs before body renders to prevent FOUC --><script>
+    (() => {
+      try {
+        const stored =
+          localStorage.getItem("theme");
+
+        const theme = stored
+          ? stored
+          : window.matchMedia(
+              "(prefers-color-scheme: dark)"
+            ).matches
+            ? "dark"
+            : "light";
+
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute('data-pf-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+
+        window.__theme = { value: theme, };
+      } catch (_) {}
+    })();
+  </script><link href="/pagefind/pagefind-component-ui.css" rel="stylesheet"><link rel="stylesheet" href="/src/styles/pagefind.css"><script src="/pagefind/pagefind-component-ui.js" type="module"></script><style>@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/bd843a7a00bc3601.woff") format("woff"), url("/_astro/fonts/8fa25e3256ff5358.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:normal;}@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/ba0f80232506354c.woff") format("woff"), url("/_astro/fonts/2efee41c5b852ca3.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/8ea986029300ca87.woff") format("woff"), url("/_astro/fonts/5c32b2efc6ee0f22.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/9220ebd5ca472c0c.woff") format("woff"), url("/_astro/fonts/b5fd90aaf0086bce.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/8a3722dbbe9a9c19.woff") format("woff"), url("/_astro/fonts/e083119a4c755726.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial";src:local("Arial");font-display:swap;font-weight:300;font-style:normal;size-adjust:101.3906%;ascent-override:105.138%;descent-override:29.5885%;line-gap-override:0%;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:101.3906%;ascent-override:105.138%;descent-override:29.5885%;line-gap-override:0%;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial";src:local("Arial");font-display:swap;font-weight:500;font-style:normal;size-adjust:101.3906%;ascent-override:105.138%;descent-override:29.5885%;line-gap-override:0%;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial";src:local("Arial");font-display:swap;font-weight:600;font-style:normal;size-adjust:101.3906%;ascent-override:105.138%;descent-override:29.5885%;line-gap-override:0%;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial Bold";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:94.1705%;ascent-override:113.1989%;descent-override:31.8571%;line-gap-override:0%;}:root{--font-lipi-sans:Manrope-c1d9cddafc8a6ec2,"Manrope-c1d9cddafc8a6ec2 fallback: Arial","Manrope-c1d9cddafc8a6ec2 fallback: Arial Bold",sans-serif;}</style> <link rel="preload" href="/_astro/fonts/bd843a7a00bc3601.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/ba0f80232506354c.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/8ea986029300ca87.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/9220ebd5ca472c0c.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/8a3722dbbe9a9c19.woff" as="font" type="font/woff" crossorigin><style>@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/45d35b10260f0b98.woff") format("woff"), url("/_astro/fonts/a6c82831e292121e.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/2bb756593ce58948.woff") format("woff"), url("/_astro/fonts/4acc85553accb1fb.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/3fe163206246fc8c.woff") format("woff"), url("/_astro/fonts/214240d219a3f3bc.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/bd305f8620896070.woff") format("woff"), url("/_astro/fonts/ab0b95ca158791b1.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/0e0eb6f25fe5451c.woff") format("woff"), url("/_astro/fonts/3c7ce410da8decfd.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/fd9ab3e92ec2aab2.woff") format("woff"), url("/_astro/fonts/25b71863c7a88592.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:italic;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/64c76ecdbbb98138.woff") format("woff"), url("/_astro/fonts/c3abd105e9e263a7.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:italic;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/f08a09a1e8cb6095.woff") format("woff"), url("/_astro/fonts/dc122914cc237b0c.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:italic;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/5636dde050b21d93.woff") format("woff"), url("/_astro/fonts/d8257fb87da257a8.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:italic;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/75363149052bb610.woff") format("woff"), url("/_astro/fonts/afd2d7af5092b243.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:italic;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:300;font-style:normal;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:400;font-style:normal;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:500;font-style:normal;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:600;font-style:normal;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman Bold";src:local("Times New Roman Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:107.4853%;ascent-override:109.5033%;descent-override:28.6551%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:300;font-style:italic;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:400;font-style:italic;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:500;font-style:italic;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:600;font-style:italic;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman Bold";src:local("Times New Roman Bold");font-display:swap;font-weight:700;font-style:italic;size-adjust:107.4853%;ascent-override:109.5033%;descent-override:28.6551%;line-gap-override:0%;}:root{--font-lipi-serif:Literata-53fd614838d742fd,"Literata-53fd614838d742fd fallback: Times New Roman","Literata-53fd614838d742fd fallback: Times New Roman Bold",serif;}</style> <link rel="preload" href="/_astro/fonts/45d35b10260f0b98.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/2bb756593ce58948.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/3fe163206246fc8c.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/bd305f8620896070.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/0e0eb6f25fe5451c.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/fd9ab3e92ec2aab2.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/64c76ecdbbb98138.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/f08a09a1e8cb6095.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/5636dde050b21d93.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/75363149052bb610.woff" as="font" type="font/woff" crossorigin><style>@font-face{font-family:"Fira Code-698abd970d4ed5b1";src:url("/_astro/fonts/e1385e53d5bd5553.woff") format("woff"), url("/_astro/fonts/4ec00b312ac5eaca.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Fira Code-698abd970d4ed5b1";src:url("/_astro/fonts/74e66343343ae379.woff") format("woff"), url("/_astro/fonts/5c40fd954339d0be.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:"Fira Code-698abd970d4ed5b1";src:url("/_astro/fonts/2c61997fd58ed79a.woff") format("woff"), url("/_astro/fonts/3e97aa7fc3b502b8.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:"Fira Code-698abd970d4ed5b1";src:url("/_astro/fonts/b4364aef571ff7cb.woff") format("woff"), url("/_astro/fonts/7ad9cef743e69002.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Fira Code-698abd970d4ed5b1 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.9837%;ascent-override:99.0161%;descent-override:32.2052%;}@font-face{font-family:"Fira Code-698abd970d4ed5b1 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:normal;size-adjust:99.9837%;ascent-override:99.0161%;descent-override:32.2052%;}@font-face{font-family:"Fira Code-698abd970d4ed5b1 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:normal;size-adjust:99.9837%;ascent-override:99.0161%;descent-override:32.2052%;}@font-face{font-family:"Fira Code-698abd970d4ed5b1 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:normal;size-adjust:99.9837%;ascent-override:99.0161%;descent-override:32.2052%;}:root{--font-lipi-mono:"Fira Code-698abd970d4ed5b1","Fira Code-698abd970d4ed5b1 fallback: Courier New",monospace;}</style> <link rel="preload" href="/_astro/fonts/e1385e53d5bd5553.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/74e66343343ae379.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/2c61997fd58ed79a.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/b4364aef571ff7cb.woff" as="font" type="font/woff" crossorigin><style>@font-face{font-family:Caveat-1b3bc45c3bc8fda6;src:url("/_astro/fonts/7bb8e9f95b64da7f.woff") format("woff"), url("/_astro/fonts/434b5fa0480a77e8.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:Caveat-1b3bc45c3bc8fda6;src:url("/_astro/fonts/b45d81b97b50e153.woff") format("woff"), url("/_astro/fonts/c509721760cae5a4.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:Caveat-1b3bc45c3bc8fda6;src:url("/_astro/fonts/118c06a05bbbc5c9.woff") format("woff"), url("/_astro/fonts/ab60dd8a24cb8a37.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:Caveat-1b3bc45c3bc8fda6;src:url("/_astro/fonts/ba913eea64f03f5b.woff") format("woff"), url("/_astro/fonts/a2767625e7c8377f.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:400;font-style:normal;size-adjust:84.4308%;ascent-override:113.7026%;descent-override:35.5321%;line-gap-override:0%;}@font-face{font-family:"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:500;font-style:normal;size-adjust:84.4308%;ascent-override:113.7026%;descent-override:35.5321%;line-gap-override:0%;}@font-face{font-family:"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:600;font-style:normal;size-adjust:84.4308%;ascent-override:113.7026%;descent-override:35.5321%;line-gap-override:0%;}@font-face{font-family:"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman Bold";src:local("Times New Roman Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:79.2849%;ascent-override:121.0824%;descent-override:37.8382%;line-gap-override:0%;}:root{--font-lipi-hand:Caveat-1b3bc45c3bc8fda6,"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman","Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman Bold",serif;}</style> <link rel="preload" href="/_astro/fonts/7bb8e9f95b64da7f.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/b45d81b97b50e153.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/118c06a05bbbc5c9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/ba913eea64f03f5b.woff" as="font" type="font/woff" crossorigin><meta name="astro-view-transitions-enabled" content="true"> <meta name="astro-view-transitions-fallback" content="animate"> <script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CAqDO0tx.js"></script><link rel="stylesheet" href="/_astro/Footer.BnRxbCfC.css">
+<style>.reading-progress-bar[data-astro-cid-kw4rgypl]{transform-origin:top;background:color-mix(in srgb,var(--color-primary) 70%,transparent);z-index:50;pointer-events:none;width:2px;height:100%;animation:linear both reading-progress-y;animation-timeline:scroll();animation-range:0 100%;position:fixed;top:0;left:0;transform:scaleY(0)}@keyframes reading-progress-y{0%{transform:scaleY(0)}to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.reading-progress-bar[data-astro-cid-kw4rgypl]{animation:none}}
+</style><style>[data-astro-transition-scope="astro-3ojuobhb-1"] { view-transition-name: configuring-lipi; }@layer astro { ::view-transition-old(configuring-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(configuring-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(configuring-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(configuring-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-3ojuobhb-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-3ojuobhb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-3ojuobhb-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-3ojuobhb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-3ojuobhb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-3ojuobhb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-3ojuobhb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-3ojuobhb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-lclrylfl-2"] { view-transition-name: adding-new-posts; }@layer astro { ::view-transition-old(adding-new-posts) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(adding-new-posts) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(adding-new-posts) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(adding-new-posts) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-lclrylfl-3"] { view-transition-name: images-and-galleries; }@layer astro { ::view-transition-old(images-and-galleries) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(images-and-galleries) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(images-and-galleries) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(images-and-galleries) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-lclrylfl-4"] { view-transition-name: introducing-lipi; }@layer astro { ::view-transition-old(introducing-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(introducing-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(introducing-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(introducing-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-4"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-4"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-lclrylfl-5"] { view-transition-name: customising-lipi; }@layer astro { ::view-transition-old(customising-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(customising-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(customising-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(customising-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-5"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-5"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head> <body class="font-content bg-background text-foreground selection:bg-selection"> <header class="site-header sticky overflow-visible top-0 z-40 border-b border-border bg-background/85 backdrop-blur" data-astro-cid-nen7h5rs> <div class="app-layout flex min-h-16 items-center justify-between py-3" data-astro-cid-nen7h5rs> <!-- Logo / Title --> <a href="/" class="flex items-center gap-3" data-astro-cid-nen7h5rs> <span class="text-foreground font-ui text-2xl font-semibold tracking-tight" data-astro-cid-nen7h5rs> Meanderings </span> </a> <div class="nav-right flex flex-row items-center gap-4 " data-astro-cid-nen7h5rs> <!-- Desktop Navigation --> <nav class="hidden sm:flex items-center gap-6 font-ui text-sm" data-astro-cid-nen7h5rs> <a href="/posts" class="nav-link link-hover tracking-wide" aria-current="page" data-astro-cid-nen7h5rs> Writing </a><a href="/archive" class="nav-link link-hover tracking-wide" data-astro-cid-nen7h5rs> Archive </a><a href="/about" class="nav-link link-hover tracking-wide" data-astro-cid-nen7h5rs> About </a> </nav> <!-- Vertical divider, desktop only --> <div class="hidden sm:block h-3.5 w-px bg-border shrink-0 mx-1" aria-hidden="true" data-astro-cid-nen7h5rs></div> <!-- Actions --> <div class="flex items-center gap-4 font-ui" data-astro-cid-nen7h5rs> <!-- <pagefind-modal-trigger compact hide-shortcut></pagefind-modal-trigger> --> <!-- <pagefind-searchbox></pagefind-searchbox> --> <button type="button" id="theme-toggle" class="theme-pill" aria-label="Toggle theme" data-astro-cid-nen7h5rs></button> <!-- Mobile menu toggle --> <button id="menu-toggle" type="button" class="sm:hidden inline-flex h-8 w-8 items-center justify-center rounded border border-border bg-transparent text-muted-foreground hover:text-primary transition-colors duration-150" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-drawer" data-astro-cid-nen7h5rs> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" data-astro-cid-nen7h5rs> <line x1="1" y1="3.5" x2="13" y2="3.5" data-astro-cid-nen7h5rs></line> <line x1="1" y1="7" x2="13" y2="7" data-astro-cid-nen7h5rs></line> <line x1="1" y1="10.5" x2="13" y2="10.5" data-astro-cid-nen7h5rs></line> </svg> </button> </div> </div> </div> <!-- Mobile Drawer --> <div id="mobile-drawer" class="mobile-drawer sm:hidden" aria-hidden="true" data-astro-cid-nen7h5rs> <div class="border-t border-border" data-astro-cid-nen7h5rs> <a href="/posts" class="flex items-center justify-between px-4 py-3.5 border-b border-border 
+              font-ui text-base text-muted-foreground link-hover aria-[current=page]:text-primary
+              last:border-b-0" aria-current="page" data-astro-cid-nen7h5rs> <span data-astro-cid-nen7h5rs>Writing</span> </a><a href="/archive" class="flex items-center justify-between px-4 py-3.5 border-b border-border 
+              font-ui text-base text-muted-foreground link-hover aria-[current=page]:text-primary
+              last:border-b-0" data-astro-cid-nen7h5rs> <span data-astro-cid-nen7h5rs>Archive</span> </a><a href="/about" class="flex items-center justify-between px-4 py-3.5 border-b border-border 
+              font-ui text-base text-muted-foreground link-hover aria-[current=page]:text-primary
+              last:border-b-0" data-astro-cid-nen7h5rs> <span data-astro-cid-nen7h5rs>About</span> </a> </div> </div> </header> <script type="module">function i(){const e=document.getElementById("menu-toggle"),t=document.getElementById("mobile-drawer");!e||!t||e.addEventListener("click",()=>{const n=!(e.getAttribute("aria-expanded")==="true");e.setAttribute("aria-expanded",String(n)),t.classList.toggle("open",n),t.setAttribute("aria-hidden",String(!n))})}i();document.addEventListener("astro:after-swap",i);</script> <!-- Main content --> <main class="app-layout flex flex-col space-y-8 sm:space-y-10">  
+    <nav aria-label="Breadcrumb" class="text-muted-foreground flex flex-wrap items-center gap-2 text-xs font-ui my-8"> <a href="/" class="flex gap-1 items-center hover:text-foreground transition-colors"> <svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="text-muted-forground size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6" /></svg>
+Home
+</a>  <span aria-hidden="true" class="text-border">
+/
+</span> <a href="/posts" class="hover:text-foreground transition-colors"> Posts </a>  <span aria-hidden="true" class="text-border">
+/
+</span> <span aria-current="page" class="text-primary max-w-[30ch] truncate" title="Configuring Lipi"> Configuring Lipi </span>  </nav>
+    
+    <header class="space-y-4"> <!-- Title --> <h1 data-astro-transition-scope="astro-3ojuobhb-1" class="text-3xl leading-tight tracking-tight font-medium md:text-4xl mb-2 text-balance"> Configuring Lipi </h1> <!-- Description --> <p class="max-w-xl text-base text-prettyfont-content italic font-light leading-relaxed text-muted-foreground"> A field-by-field guide to lipi.config.ts and what each setting changes in the published site. </p> <!-- Metadata --> <div class="post-meta flex flex-row items-baseline gap-2 mb-3 text-xs font-ui text-muted-foreground"> <span class="text-primary"> Guide </span> <time datetime="2026-05-24T00:00:00.000Z" class="tabular-nums"> May 2026 </time> <span> 3 min read </span>  </div> <div class="divider"></div> </header>
+      
+  
+  
+
+  <section> <!-- Cover -->  <!-- Post Content --> <article data-pagefind-body class="post-content flex flex-col space-y-2"> <meta data-pagefind-meta="title[content]" content="Configuring Lipi"> <meta data-pagefind-sort="date[content]" content="2026-05-24T00:00:00.000Z"> <meta data-pagefind-filter="collection[content]" content="posts"> <meta data-pagefind-filter="tag[content]" content="configuration"><meta data-pagefind-filter="tag[content]" content="guide"><meta data-pagefind-filter="tag[content]" content="setup"> <!-- Rendered markdown --> <div class="app-prose post-content"> 
+  <p>All of Lipi’s site-level configuration lives in one file: <code>configs/lipi.config.ts</code>. Open it, change a value, and the dev server reflects the change immediately. There is no separate environment file, no admin panel, no database entry to update. The configuration is code, which means it is in version control, diffable, and portable.</p>
+<h2 id="identity">Identity<a class="heading-anchor" aria-label="Copy heading link" href="#identity">↗</a></h2>
+<p>The four required fields establish who you are and where the site lives.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#6A737D">// configs/lipi.config.ts</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> userConfig</span><span style="color:#F97583">:</span><span style="color:#B392F0"> UserConfig</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">  title: </span><span style="color:#9ECBFF">"The Long Read"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  description: </span><span style="color:#9ECBFF">"Essays and travel notes from the edge of the timetable."</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  url: </span><span style="color:#9ECBFF">"https://thelongread.com"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  author: </span><span style="color:#9ECBFF">"Your Name"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">};</span></span></code></pre>
+<p><code>title</code> appears in the browser tab, the page <code>&#x3C;title></code> element, and the default OG image. <code>description</code> is the fallback meta description for any page that does not provide its own. <code>url</code> is the canonical base URL and is used to build absolute links in the sitemap and RSS feed. <code>author</code> appears in the JSON-LD structured data attached to each post.</p>
+<h2 id="branding">Branding<a class="heading-anchor" aria-label="Copy heading link" href="#branding">↗</a></h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#B392F0">  logo</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/logo.svg"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  avatar</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/avatar.png"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  defaultOGImage</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"/og.jpg"</span><span style="color:#E1E4E8">,</span></span></code></pre>
+<p><code>logo</code> is the path to the site logo, served from the <code>public/</code> directory. It is only shown when <code>showLogo</code> is set to <code>true</code>. <code>avatar</code> is the author image shown in the hero area. <code>defaultOGImage</code> is the fallback Open Graph image used when a post does not define its own cover; Lipi generates per-post OG images automatically, so this file only appears on the home page and on pages without post context.</p>
+<h2 id="navigation">Navigation<a class="heading-anchor" aria-label="Copy heading link" href="#navigation">↗</a></h2>
+<p>The header and footer links are configured separately, which lets you show a compact top navigation while keeping secondary links (RSS, archive, source) in the footer.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#B392F0">  navigation</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    { title: </span><span style="color:#9ECBFF">"Writing"</span><span style="color:#E1E4E8">, url: </span><span style="color:#9ECBFF">"/posts"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { title: </span><span style="color:#9ECBFF">"Archive"</span><span style="color:#E1E4E8">, url: </span><span style="color:#9ECBFF">"/archive"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { title: </span><span style="color:#9ECBFF">"About"</span><span style="color:#E1E4E8">, url: </span><span style="color:#9ECBFF">"/about"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">  footerLinks</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    { title: </span><span style="color:#9ECBFF">"RSS"</span><span style="color:#E1E4E8">, url: </span><span style="color:#9ECBFF">"/rss.xml"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { title: </span><span style="color:#9ECBFF">"Archive"</span><span style="color:#E1E4E8">, url: </span><span style="color:#9ECBFF">"/archive"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { title: </span><span style="color:#9ECBFF">"Source"</span><span style="color:#E1E4E8">, url: </span><span style="color:#9ECBFF">"https://github.com/yourusername/yourrepo"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span></code></pre>
+<p>Each item takes a <code>title</code> (the visible label) and a <code>url</code>. Navigation links support both internal paths and external URLs.</p>
+<h2 id="social-links">Social Links<a class="heading-anchor" aria-label="Copy heading link" href="#social-links">↗</a></h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#B392F0">  social</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    { title: </span><span style="color:#9ECBFF">"GitHub"</span><span style="color:#E1E4E8">, url: </span><span style="color:#9ECBFF">"https://github.com/yourusername"</span><span style="color:#E1E4E8">, icon: </span><span style="color:#9ECBFF">"github"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { title: </span><span style="color:#9ECBFF">"X"</span><span style="color:#E1E4E8">, url: </span><span style="color:#9ECBFF">"https://x.com/yourhandle"</span><span style="color:#E1E4E8">, icon: </span><span style="color:#9ECBFF">"x"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span></code></pre>
+<p>Social links appear in the header alongside the theme toggle. The <code>icon</code> field accepts <code>"github"</code>, <code>"x"</code>, or <code>"linkedin"</code>. If you omit <code>icon</code>, the link renders as plain text. Remove the social array entirely if you prefer no social links.</p>
+<h2 id="footer-credits">Footer Credits<a class="heading-anchor" aria-label="Copy heading link" href="#footer-credits">↗</a></h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#B392F0">  footerCredits</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Designed for reading. Built with Astro &#x26; Lipi"</span><span style="color:#E1E4E8">,</span></span></code></pre>
+<p>This string appears at the very bottom of every page, in small text. It is a good place for a tagline, a copyright notice, or a brief attribution. Leave it empty to show nothing.</p>
+<h2 id="pagination-and-feed-depth">Pagination and Feed Depth<a class="heading-anchor" aria-label="Copy heading link" href="#pagination-and-feed-depth">↗</a></h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#B392F0">  postsPerPage</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">8</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  recentPosts</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">6</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  relatedPosts</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">,</span></span></code></pre>
+<p><code>postsPerPage</code> controls how many posts appear per page in the <code>/posts</code> listing and the <code>/archive</code> view. <code>recentPosts</code> sets the number of posts shown in the “Recent” section on the home page (not counting the featured post). <code>relatedPosts</code> sets how many posts appear in the “You might also like” section at the bottom of each post, matched by shared tags.</p>
+<h2 id="display-toggles">Display Toggles<a class="heading-anchor" aria-label="Copy heading link" href="#display-toggles">↗</a></h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#B392F0">  showLogo</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  showThemeToggle</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  showReadingTime</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,</span></span></code></pre>
+<p><code>showLogo</code> controls whether the logo image is shown in the header. When <code>false</code>, the site title text is shown instead. <code>showThemeToggle</code> shows or hides the light/dark toggle button. Set it to <code>false</code> if you want to commit to one mode. <code>showReadingTime</code> shows or hides the estimated reading time that appears in post metadata.</p>
+<h2 id="hero-variant">Hero Variant<a class="heading-anchor" aria-label="Copy heading link" href="#hero-variant">↗</a></h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#B392F0">  heroVariant</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"studio"</span><span style="color:#E1E4E8">,</span></span></code></pre>
+<p>The home page hero comes in two variants: <code>"default"</code> renders a minimal text-based hero, and <code>"studio"</code> renders the full studio hero with the studio logotype and handwritten annotation. If you are publishing under your own name rather than a studio brand, <code>"default"</code> is the cleaner choice.</p>
+ <hr> </div> <!-- Galley -->  </article>   <!-- Tags --> <div class="flex flex-wrap items-baseline gap-3"> <div class="flex flex-col gap-2"> <span class="font-code text-sm font-medium uppercase tracking-[0.15em] text-muted-foreground"> filed under </span>  </div> <a href="/tags/configuration" class="text-sm underline font-ui text-muted-foreground link-hover"> configuration </a><a href="/tags/guide" class="text-sm underline font-ui text-muted-foreground link-hover"> guide </a><a href="/tags/setup" class="text-sm underline font-ui text-muted-foreground link-hover"> setup </a> </div> <section class="flex flex-row mt-4 gap-2 text-muted-foreground text-sm font-ui items-baseline"> <button id="copy-link" type="button" class="group inline-cta text-muted-foreground hover:text-foreground items-center"> <span class="inline-cta-line group-hover:w-16"></span>
+Copy Link
+</button> <!-- <div class="flex items-center gap-4 text-sm font-ui"> --> <!-- {shareLinks.map((link) => (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-muted-foreground hover:text-foreground inline-flex min-h-10 items-center transition-colors"
+      >
+        {link.label}
+      </a>
+    ))} --> <!-- </div> --> </section> <script type="module">function n(){const t=document.querySelector("#copy-link");t&&(t.onclick=async()=>{try{await navigator.clipboard.writeText(window.location.href);const e=t.textContent;t.textContent="Copied",setTimeout(()=>{t.textContent=e},2e3)}catch{}})}n();document.addEventListener("astro:after-swap",n);</script> <div class="divider"></div> </section>
+  
+  
+  
+  
+
+  
+  
+  
+    <section class="flex flex-col"> <nav class="post-navigation my-2" aria-label="Post navigation">  <div class="post-nav flex flex-row flex-wrap gap-4 text-sm"> <a href="/posts/customising-lipi" class="group flex flex-1 flex-col gap-1 no-underline transition-colors"> <div class="flex items-center justify-start gap-2 group inline-cta text-muted-foreground">
+Previous Article
+</div> <span class="text-base md:text-lg font font-medium font-content leading-snug text-foreground link-hover"> Customising Lipi </span> </a> <a href="/posts/introducing-lipi" class="group flex flex-1 flex-col gap-1 text-right no-underline transition-colors"> <div class="flex items-center justify-end gap-2 group inline-cta text-muted-foreground">
+Next Article
+</div> <span class="text-base md:text-lg font-medium font-content leading-snug text-foreground link-hover"> Introducing Lipi </span> </a> </div> </nav> <div class="divider"></div> </section>
+    <section class="my-2 py-2"> <div class="flex flex-col gap-2"> <span class="font-code text-sm font-medium uppercase tracking-[0.15em] text-muted-foreground"> More like this </span>  </div> <div class="flex flex-col space-y-2 mt-4"> <div class="flex flex-row items-baseline justify-between py-1 first:pt-0 gap-x-3 text-muted-foreground"> <a href="/posts/adding-new-posts" class="no-underline hover:text-primary"> <h2 class="text-balance text-base md:text-lg font-medium text-balance leading-snug text-foreground 
+    transition-colors duration-150 hover:text-primary hover:translate-x-2 transition-transform ease-fluid" data-astro-transition-scope="astro-lclrylfl-2">Adding New Posts</h2> </a> <div class="flex flex-row shrink-0 gap-3 text-xs font-ui text-right"> <span> Guide </span> <time datetime="2026-05-20T00:00:00.000Z" class="tabular-nums"> May 2026 </time>   </div> </div><div class="flex flex-row items-baseline justify-between py-1 first:pt-0 gap-x-3 text-muted-foreground"> <a href="/posts/adding-images/adding-images" class="no-underline hover:text-primary"> <h2 class="text-balance text-base md:text-lg font-medium text-balance leading-snug text-foreground 
+    transition-colors duration-150 hover:text-primary hover:translate-x-2 transition-transform ease-fluid" data-astro-transition-scope="astro-lclrylfl-3">Images and Galleries</h2> </a> <div class="flex flex-row shrink-0 gap-3 text-xs font-ui text-right"> <span> Guide </span> <time datetime="2026-05-14T00:00:00.000Z" class="tabular-nums"> May 2026 </time>   </div> </div><div class="flex flex-row items-baseline justify-between py-1 first:pt-0 gap-x-3 text-muted-foreground"> <a href="/posts/introducing-lipi" class="no-underline hover:text-primary"> <h2 class="text-balance text-base md:text-lg font-medium text-balance leading-snug text-foreground 
+    transition-colors duration-150 hover:text-primary hover:translate-x-2 transition-transform ease-fluid" data-astro-transition-scope="astro-lclrylfl-4">Introducing Lipi</h2> </a> <div class="flex flex-row shrink-0 gap-3 text-xs font-ui text-right"> <span> Meta </span> <time datetime="2026-05-26T00:00:00.000Z" class="tabular-nums"> May 2026 </time>   </div> </div><div class="flex flex-row items-baseline justify-between py-1 first:pt-0 gap-x-3 text-muted-foreground"> <a href="/posts/customising-lipi" class="no-underline hover:text-primary"> <h2 class="text-balance text-base md:text-lg font-medium text-balance leading-snug text-foreground 
+    transition-colors duration-150 hover:text-primary hover:translate-x-2 transition-transform ease-fluid" data-astro-transition-scope="astro-lclrylfl-5">Customising Lipi</h2> </a> <div class="flex flex-row shrink-0 gap-3 text-xs font-ui text-right"> <span> Guide </span> <time datetime="2026-05-22T00:00:00.000Z" class="tabular-nums"> May 2026 </time>   </div> </div> </div> </section> </main> 
+    <footer class="border-border mt-12 border-t py-8 "> <div class="app-layout"> <div class="flex flex-col items-center"> <span class="block mb-3 text-xl font-semibold tracking-tight"> Yingxuan Eng<span class="text-primary font-normal">.</span> </span> <span class="font-code text-muted-foreground text-balance tracking-wide text-sm text-center leading-relaxed">A personal publication &middot; Travels &middot; Technology<br>And everyday notes</span>  </div> </div> </footer>
+   <!-- <Footer /> --> <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top" hidden> <svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="size-5 text-muted-foreground" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m6 15 6-6 6 6" /></svg> </button> <script type="module">const e=document.getElementById("scroll-to-top");if(!e)throw new Error("scroll-to-top button not found");const t=document.createElement("div");t.style.cssText="position:absolute;top:0;left:0;height:1px;width:1px;pointer-events:none;";document.body.prepend(t);const n=new IntersectionObserver(([o])=>{e.hidden=o.isIntersecting},{threshold:0,rootMargin:"400px 0px 0px 0px"});n.observe(t);e.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})});</script> <!-- Additional page-specific scripts --> 
+    <div class="reading-progress-bar" aria-hidden="true" data-astro-cid-kw4rgypl></div>
+    <script type="module" src="/_astro/GalleryInit.astro_astro_type_script_index_0_lang.Qwu85Vz1.js"></script>
+   <script>
+  document.addEventListener(
+  "click",
+  async (event) => {
+    const target = event.target;
+
+    if (
+      target instanceof HTMLAnchorElement &&
+      target.classList.contains(
+        "heading-anchor"
+      )
+    ) {
+      event.preventDefault();
+
+      const url = new URL(
+        target.href
+      );
+
+      try {
+        await navigator.clipboard.writeText(
+          url.toString()
+        );
+
+        const original =
+          target.textContent;
+
+        target.textContent = "✓";
+
+        setTimeout(() => {
+          target.textContent =
+            original;
+        }, 2000);
+
+        history.replaceState(
+          null,
+          "",
+          url.hash
+        );
+      } catch (_) {}
+    }
+  }
+);
+</script> <script type="module">const n="theme",o="light",c="dark";let t=window.__theme?.value??a();function a(){const e=localStorage.getItem(n);return e||(window.matchMedia("(prefers-color-scheme: dark)").matches?c:o)}function r(e){document.documentElement.setAttribute("data-theme",e),document.documentElement.setAttribute("data-pf-theme",e),document.documentElement.style.colorScheme=e,window.__theme={value:e},d()}function d(e){const u=getComputedStyle(document.documentElement).getPropertyValue("--background").trim();document.querySelector("meta[name='theme-color']")?.setAttribute("content",u)}function l(e){localStorage.setItem(n,e)}function i(){t=t===o?c:o,r(t),l(t)}function s(){const e=document.querySelector("#theme-toggle");e&&(e.onclick=i)}function m(){r(t),s()}m();document.addEventListener("astro:after-swap",m);window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",({matches:e})=>{localStorage.getItem(n)||(t=e?c:o,r(t))});</script><pagefind-modal></pagefind-modal> </body> </html>

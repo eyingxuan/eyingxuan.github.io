@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v6.4.6"><!-- Filled at runtime by theme.ts to match the current background colour --><meta name="theme-color" content=""><link rel="icon" href="/favicon.ico" type="image/svg+xml"><link rel="sitemap" href="/sitemap-index.xml"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/rss.xml"><!-- SEO injected per layout --><!-- Core --> <title>The Elements of the Page - Meanderings</title> <meta name="description" content="A typographic inventory of every markdown element Lipi renders, written as an essay worth reading."> <link rel="canonical" href="https://eyingxuan.github.io/posts/markdown-elements/">  <!-- Open Graph --> <meta property="og:title" content="The Elements of the Page - Meanderings"> <meta property="og:description" content="A typographic inventory of every markdown element Lipi renders, written as an essay worth reading."> <meta property="og:url" content="https://eyingxuan.github.io/posts/markdown-elements/"> <meta property="og:site_name" content="Meanderings"> <meta property="og:type" content="article"> <meta property="og:image" content="https://eyingxuan.github.io/og/posts//markdown-elements.png"> <meta property="article:published_time" content="2026-05-16T00:00:00.000Z"> <meta property="article:tag" content="markdown"><meta property="article:tag" content="typography"><meta property="article:tag" content="writing"> <!-- Twitter / X --> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="The Elements of the Page - Meanderings"> <meta name="twitter:description" content="A typographic inventory of every markdown element Lipi renders, written as an essay worth reading."> <meta name="twitter:image" content="https://eyingxuan.github.io/og/posts//markdown-elements.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Elements of the Page","description":"A typographic inventory of every markdown element Lipi renders, written as an essay worth reading.","datePublished":"2026-05-16T00:00:00.000Z","dateModified":"2026-05-16T00:00:00.000Z","url":"/posts/markdown-elements","author":{"@type":"Person","name":"Yingxuan Eng"}}</script><!-- Additional per-page head tags --><!-- Theme init runs before body renders to prevent FOUC --><script>
+    (() => {
+      try {
+        const stored =
+          localStorage.getItem("theme");
+
+        const theme = stored
+          ? stored
+          : window.matchMedia(
+              "(prefers-color-scheme: dark)"
+            ).matches
+            ? "dark"
+            : "light";
+
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute('data-pf-theme', theme);
+        document.documentElement.style.colorScheme = theme;
+
+        window.__theme = { value: theme, };
+      } catch (_) {}
+    })();
+  </script><link href="/pagefind/pagefind-component-ui.css" rel="stylesheet"><link rel="stylesheet" href="/src/styles/pagefind.css"><script src="/pagefind/pagefind-component-ui.js" type="module"></script><style>@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/bd843a7a00bc3601.woff") format("woff"), url("/_astro/fonts/8fa25e3256ff5358.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:normal;}@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/ba0f80232506354c.woff") format("woff"), url("/_astro/fonts/2efee41c5b852ca3.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/8ea986029300ca87.woff") format("woff"), url("/_astro/fonts/5c32b2efc6ee0f22.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/9220ebd5ca472c0c.woff") format("woff"), url("/_astro/fonts/b5fd90aaf0086bce.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:Manrope-c1d9cddafc8a6ec2;src:url("/_astro/fonts/8a3722dbbe9a9c19.woff") format("woff"), url("/_astro/fonts/e083119a4c755726.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial";src:local("Arial");font-display:swap;font-weight:300;font-style:normal;size-adjust:101.3906%;ascent-override:105.138%;descent-override:29.5885%;line-gap-override:0%;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial";src:local("Arial");font-display:swap;font-weight:400;font-style:normal;size-adjust:101.3906%;ascent-override:105.138%;descent-override:29.5885%;line-gap-override:0%;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial";src:local("Arial");font-display:swap;font-weight:500;font-style:normal;size-adjust:101.3906%;ascent-override:105.138%;descent-override:29.5885%;line-gap-override:0%;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial";src:local("Arial");font-display:swap;font-weight:600;font-style:normal;size-adjust:101.3906%;ascent-override:105.138%;descent-override:29.5885%;line-gap-override:0%;}@font-face{font-family:"Manrope-c1d9cddafc8a6ec2 fallback: Arial Bold";src:local("Arial Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:94.1705%;ascent-override:113.1989%;descent-override:31.8571%;line-gap-override:0%;}:root{--font-lipi-sans:Manrope-c1d9cddafc8a6ec2,"Manrope-c1d9cddafc8a6ec2 fallback: Arial","Manrope-c1d9cddafc8a6ec2 fallback: Arial Bold",sans-serif;}</style> <link rel="preload" href="/_astro/fonts/bd843a7a00bc3601.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/ba0f80232506354c.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/8ea986029300ca87.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/9220ebd5ca472c0c.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/8a3722dbbe9a9c19.woff" as="font" type="font/woff" crossorigin><style>@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/45d35b10260f0b98.woff") format("woff"), url("/_astro/fonts/a6c82831e292121e.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/2bb756593ce58948.woff") format("woff"), url("/_astro/fonts/4acc85553accb1fb.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/3fe163206246fc8c.woff") format("woff"), url("/_astro/fonts/214240d219a3f3bc.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/bd305f8620896070.woff") format("woff"), url("/_astro/fonts/ab0b95ca158791b1.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/0e0eb6f25fe5451c.woff") format("woff"), url("/_astro/fonts/3c7ce410da8decfd.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/fd9ab3e92ec2aab2.woff") format("woff"), url("/_astro/fonts/25b71863c7a88592.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:300;font-style:italic;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/64c76ecdbbb98138.woff") format("woff"), url("/_astro/fonts/c3abd105e9e263a7.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:italic;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/f08a09a1e8cb6095.woff") format("woff"), url("/_astro/fonts/dc122914cc237b0c.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:italic;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/5636dde050b21d93.woff") format("woff"), url("/_astro/fonts/d8257fb87da257a8.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:italic;}@font-face{font-family:Literata-53fd614838d742fd;src:url("/_astro/fonts/75363149052bb610.woff") format("woff"), url("/_astro/fonts/afd2d7af5092b243.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:italic;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:300;font-style:normal;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:400;font-style:normal;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:500;font-style:normal;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:600;font-style:normal;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman Bold";src:local("Times New Roman Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:107.4853%;ascent-override:109.5033%;descent-override:28.6551%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:300;font-style:italic;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:400;font-style:italic;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:500;font-style:italic;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:600;font-style:italic;size-adjust:114.4615%;ascent-override:102.8293%;descent-override:26.9086%;line-gap-override:0%;}@font-face{font-family:"Literata-53fd614838d742fd fallback: Times New Roman Bold";src:local("Times New Roman Bold");font-display:swap;font-weight:700;font-style:italic;size-adjust:107.4853%;ascent-override:109.5033%;descent-override:28.6551%;line-gap-override:0%;}:root{--font-lipi-serif:Literata-53fd614838d742fd,"Literata-53fd614838d742fd fallback: Times New Roman","Literata-53fd614838d742fd fallback: Times New Roman Bold",serif;}</style> <link rel="preload" href="/_astro/fonts/45d35b10260f0b98.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/2bb756593ce58948.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/3fe163206246fc8c.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/bd305f8620896070.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/0e0eb6f25fe5451c.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/fd9ab3e92ec2aab2.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/64c76ecdbbb98138.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/f08a09a1e8cb6095.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/5636dde050b21d93.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/75363149052bb610.woff" as="font" type="font/woff" crossorigin><style>@font-face{font-family:"Fira Code-698abd970d4ed5b1";src:url("/_astro/fonts/e1385e53d5bd5553.woff") format("woff"), url("/_astro/fonts/4ec00b312ac5eaca.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:"Fira Code-698abd970d4ed5b1";src:url("/_astro/fonts/74e66343343ae379.woff") format("woff"), url("/_astro/fonts/5c40fd954339d0be.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:"Fira Code-698abd970d4ed5b1";src:url("/_astro/fonts/2c61997fd58ed79a.woff") format("woff"), url("/_astro/fonts/3e97aa7fc3b502b8.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:"Fira Code-698abd970d4ed5b1";src:url("/_astro/fonts/b4364aef571ff7cb.woff") format("woff"), url("/_astro/fonts/7ad9cef743e69002.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Fira Code-698abd970d4ed5b1 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:400;font-style:normal;size-adjust:99.9837%;ascent-override:99.0161%;descent-override:32.2052%;}@font-face{font-family:"Fira Code-698abd970d4ed5b1 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:500;font-style:normal;size-adjust:99.9837%;ascent-override:99.0161%;descent-override:32.2052%;}@font-face{font-family:"Fira Code-698abd970d4ed5b1 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:600;font-style:normal;size-adjust:99.9837%;ascent-override:99.0161%;descent-override:32.2052%;}@font-face{font-family:"Fira Code-698abd970d4ed5b1 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:700;font-style:normal;size-adjust:99.9837%;ascent-override:99.0161%;descent-override:32.2052%;}:root{--font-lipi-mono:"Fira Code-698abd970d4ed5b1","Fira Code-698abd970d4ed5b1 fallback: Courier New",monospace;}</style> <link rel="preload" href="/_astro/fonts/e1385e53d5bd5553.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/74e66343343ae379.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/2c61997fd58ed79a.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/b4364aef571ff7cb.woff" as="font" type="font/woff" crossorigin><style>@font-face{font-family:Caveat-1b3bc45c3bc8fda6;src:url("/_astro/fonts/7bb8e9f95b64da7f.woff") format("woff"), url("/_astro/fonts/434b5fa0480a77e8.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:400;font-style:normal;}@font-face{font-family:Caveat-1b3bc45c3bc8fda6;src:url("/_astro/fonts/b45d81b97b50e153.woff") format("woff"), url("/_astro/fonts/c509721760cae5a4.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:500;font-style:normal;}@font-face{font-family:Caveat-1b3bc45c3bc8fda6;src:url("/_astro/fonts/118c06a05bbbc5c9.woff") format("woff"), url("/_astro/fonts/ab60dd8a24cb8a37.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:600;font-style:normal;}@font-face{font-family:Caveat-1b3bc45c3bc8fda6;src:url("/_astro/fonts/ba913eea64f03f5b.woff") format("woff"), url("/_astro/fonts/a2767625e7c8377f.ttf") format("truetype");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:700;font-style:normal;}@font-face{font-family:"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:400;font-style:normal;size-adjust:84.4308%;ascent-override:113.7026%;descent-override:35.5321%;line-gap-override:0%;}@font-face{font-family:"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:500;font-style:normal;size-adjust:84.4308%;ascent-override:113.7026%;descent-override:35.5321%;line-gap-override:0%;}@font-face{font-family:"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:600;font-style:normal;size-adjust:84.4308%;ascent-override:113.7026%;descent-override:35.5321%;line-gap-override:0%;}@font-face{font-family:"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman Bold";src:local("Times New Roman Bold");font-display:swap;font-weight:700;font-style:normal;size-adjust:79.2849%;ascent-override:121.0824%;descent-override:37.8382%;line-gap-override:0%;}:root{--font-lipi-hand:Caveat-1b3bc45c3bc8fda6,"Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman","Caveat-1b3bc45c3bc8fda6 fallback: Times New Roman Bold",serif;}</style> <link rel="preload" href="/_astro/fonts/7bb8e9f95b64da7f.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/b45d81b97b50e153.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/118c06a05bbbc5c9.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/_astro/fonts/ba913eea64f03f5b.woff" as="font" type="font/woff" crossorigin><meta name="astro-view-transitions-enabled" content="true"> <meta name="astro-view-transitions-fallback" content="animate"> <script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CAqDO0tx.js"></script><link rel="stylesheet" href="/_astro/Footer.BnRxbCfC.css">
+<style>.reading-progress-bar[data-astro-cid-kw4rgypl]{transform-origin:top;background:color-mix(in srgb,var(--color-primary) 70%,transparent);z-index:50;pointer-events:none;width:2px;height:100%;animation:linear both reading-progress-y;animation-timeline:scroll();animation-range:0 100%;position:fixed;top:0;left:0;transform:scaleY(0)}@keyframes reading-progress-y{0%{transform:scaleY(0)}to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.reading-progress-bar[data-astro-cid-kw4rgypl]{animation:none}}
+</style><style>[data-astro-transition-scope="astro-3ojuobhb-1"] { view-transition-name: the-elements-of-the-page; }@layer astro { ::view-transition-old(the-elements-of-the-page) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(the-elements-of-the-page) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(the-elements-of-the-page) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(the-elements-of-the-page) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-3ojuobhb-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-3ojuobhb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-3ojuobhb-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-3ojuobhb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-3ojuobhb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-3ojuobhb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-3ojuobhb-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-3ojuobhb-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-lclrylfl-2"] { view-transition-name: introducing-lipi; }@layer astro { ::view-transition-old(introducing-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(introducing-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(introducing-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(introducing-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-lclrylfl-3"] { view-transition-name: adding-new-posts; }@layer astro { ::view-transition-old(adding-new-posts) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(adding-new-posts) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(adding-new-posts) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(adding-new-posts) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-3"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-3"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-3"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-3"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-lclrylfl-4"] { view-transition-name: images-and-galleries; }@layer astro { ::view-transition-old(images-and-galleries) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(images-and-galleries) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(images-and-galleries) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(images-and-galleries) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-4"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-4"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-4"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-4"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-lclrylfl-5"] { view-transition-name: configuring-lipi; }@layer astro { ::view-transition-old(configuring-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(configuring-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(configuring-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(configuring-lipi) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-5"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-5"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-lclrylfl-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-lclrylfl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-lclrylfl-5"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-lclrylfl-5"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head> <body class="font-content bg-background text-foreground selection:bg-selection"> <header class="site-header sticky overflow-visible top-0 z-40 border-b border-border bg-background/85 backdrop-blur" data-astro-cid-nen7h5rs> <div class="app-layout flex min-h-16 items-center justify-between py-3" data-astro-cid-nen7h5rs> <!-- Logo / Title --> <a href="/" class="flex items-center gap-3" data-astro-cid-nen7h5rs> <span class="text-foreground font-ui text-2xl font-semibold tracking-tight" data-astro-cid-nen7h5rs> Meanderings </span> </a> <div class="nav-right flex flex-row items-center gap-4 " data-astro-cid-nen7h5rs> <!-- Desktop Navigation --> <nav class="hidden sm:flex items-center gap-6 font-ui text-sm" data-astro-cid-nen7h5rs> <a href="/posts" class="nav-link link-hover tracking-wide" aria-current="page" data-astro-cid-nen7h5rs> Writing </a><a href="/archive" class="nav-link link-hover tracking-wide" data-astro-cid-nen7h5rs> Archive </a><a href="/about" class="nav-link link-hover tracking-wide" data-astro-cid-nen7h5rs> About </a> </nav> <!-- Vertical divider, desktop only --> <div class="hidden sm:block h-3.5 w-px bg-border shrink-0 mx-1" aria-hidden="true" data-astro-cid-nen7h5rs></div> <!-- Actions --> <div class="flex items-center gap-4 font-ui" data-astro-cid-nen7h5rs> <!-- <pagefind-modal-trigger compact hide-shortcut></pagefind-modal-trigger> --> <!-- <pagefind-searchbox></pagefind-searchbox> --> <button type="button" id="theme-toggle" class="theme-pill" aria-label="Toggle theme" data-astro-cid-nen7h5rs></button> <!-- Mobile menu toggle --> <button id="menu-toggle" type="button" class="sm:hidden inline-flex h-8 w-8 items-center justify-center rounded border border-border bg-transparent text-muted-foreground hover:text-primary transition-colors duration-150" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-drawer" data-astro-cid-nen7h5rs> <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" data-astro-cid-nen7h5rs> <line x1="1" y1="3.5" x2="13" y2="3.5" data-astro-cid-nen7h5rs></line> <line x1="1" y1="7" x2="13" y2="7" data-astro-cid-nen7h5rs></line> <line x1="1" y1="10.5" x2="13" y2="10.5" data-astro-cid-nen7h5rs></line> </svg> </button> </div> </div> </div> <!-- Mobile Drawer --> <div id="mobile-drawer" class="mobile-drawer sm:hidden" aria-hidden="true" data-astro-cid-nen7h5rs> <div class="border-t border-border" data-astro-cid-nen7h5rs> <a href="/posts" class="flex items-center justify-between px-4 py-3.5 border-b border-border 
+              font-ui text-base text-muted-foreground link-hover aria-[current=page]:text-primary
+              last:border-b-0" aria-current="page" data-astro-cid-nen7h5rs> <span data-astro-cid-nen7h5rs>Writing</span> </a><a href="/archive" class="flex items-center justify-between px-4 py-3.5 border-b border-border 
+              font-ui text-base text-muted-foreground link-hover aria-[current=page]:text-primary
+              last:border-b-0" data-astro-cid-nen7h5rs> <span data-astro-cid-nen7h5rs>Archive</span> </a><a href="/about" class="flex items-center justify-between px-4 py-3.5 border-b border-border 
+              font-ui text-base text-muted-foreground link-hover aria-[current=page]:text-primary
+              last:border-b-0" data-astro-cid-nen7h5rs> <span data-astro-cid-nen7h5rs>About</span> </a> </div> </div> </header> <script type="module">function i(){const e=document.getElementById("menu-toggle"),t=document.getElementById("mobile-drawer");!e||!t||e.addEventListener("click",()=>{const n=!(e.getAttribute("aria-expanded")==="true");e.setAttribute("aria-expanded",String(n)),t.classList.toggle("open",n),t.setAttribute("aria-hidden",String(!n))})}i();document.addEventListener("astro:after-swap",i);</script> <!-- Main content --> <main class="app-layout flex flex-col space-y-8 sm:space-y-10">  
+    <nav aria-label="Breadcrumb" class="text-muted-foreground flex flex-wrap items-center gap-2 text-xs font-ui my-8"> <a href="/" class="flex gap-1 items-center hover:text-foreground transition-colors"> <svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="text-muted-forground size-4" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" /><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6" /></svg>
+Home
+</a>  <span aria-hidden="true" class="text-border">
+/
+</span> <a href="/posts" class="hover:text-foreground transition-colors"> Posts </a>  <span aria-hidden="true" class="text-border">
+/
+</span> <span aria-current="page" class="text-primary max-w-[30ch] truncate" title="Markdown Elements"> Markdown Elements </span>  </nav>
+    
+    <header class="space-y-4"> <!-- Title --> <h1 data-astro-transition-scope="astro-3ojuobhb-1" class="text-3xl leading-tight tracking-tight font-medium md:text-4xl mb-2 text-balance"> The Elements of the Page </h1> <!-- Description --> <p class="max-w-xl text-base text-prettyfont-content italic font-light leading-relaxed text-muted-foreground"> A typographic inventory of every markdown element Lipi renders, written as an essay worth reading. </p> <!-- Metadata --> <div class="post-meta flex flex-row items-baseline gap-2 mb-3 text-xs font-ui text-muted-foreground"> <span class="text-primary"> Guide </span> <time datetime="2026-05-16T00:00:00.000Z" class="tabular-nums"> May 2026 </time> <span> 7 min read </span>  </div> <div class="divider"></div> </header>
+      
+  
+  
+
+  <section> <!-- Cover -->  <!-- Post Content --> <article data-pagefind-body class="post-content flex flex-col space-y-2"> <meta data-pagefind-meta="title[content]" content="The Elements of the Page"> <meta data-pagefind-sort="date[content]" content="2026-05-16T00:00:00.000Z"> <meta data-pagefind-filter="collection[content]" content="posts"> <meta data-pagefind-filter="tag[content]" content="markdown"><meta data-pagefind-filter="tag[content]" content="typography"><meta data-pagefind-filter="tag[content]" content="writing"> <!-- Rendered markdown --> <div class="app-prose post-content"> 
+  <p>Every publishing system makes decisions about prose. The decisions you can see (typeface, measure, spacing) are downstream of decisions you cannot: how blockquotes are weighted, whether footnotes interrupt or defer, how a table earns its place in a text. This page renders each typographic element Lipi supports, using real content so you can judge not just the rendering but whether the element earns its place.</p>
+<hr>
+<h1 id="on-the-weight-of-words">On the Weight of Words<a class="heading-anchor" aria-label="Copy heading link" href="#on-the-weight-of-words">↗</a></h1>
+<p>The tradition of marking up a document goes back further than HTML. Medieval scribes had their own system: rubrication for headings, flourishes for opening paragraphs, marginal annotations for commentary. What we call semantic markup is, in one sense, a continuation of practices that predate the printing press.</p>
+<h2 id="the-paragraph-revisited">The Paragraph, Revisited<a class="heading-anchor" aria-label="Copy heading link" href="#the-paragraph-revisited">↗</a></h2>
+<p>The paragraph is the unit of sustained thought. Typography serves the paragraph before it serves anything else. A generous measure (around 68 characters per line), a comfortable line-height, and a face with sufficient optical size at body weight: these are the conditions under which reading becomes effortless rather than managed.</p>
+<p>Lipi constrains its measure to 68 characters. This is narrower than many web layouts, which often run to 90 or 100 characters to fill a widescreen viewport. The narrower measure is deliberate. The eye returns to the left margin more frequently, which creates rhythm. Rhythm is what makes reading feel easy.</p>
+<h3 id="emphasis-in-running-text">Emphasis in Running Text<a class="heading-anchor" aria-label="Copy heading link" href="#emphasis-in-running-text">↗</a></h3>
+<p>The first instrument of emphasis is <strong>bold</strong>, used for terms that carry load and should not be skimmed past. The second is <em>italic</em>, which is subtler: it leans into the text without breaking the line. Both work best when used sparingly. A page where every other sentence is bolded is a page where nothing is emphasised.</p>
+<p><del>Strikethrough</del> has a narrower use. In technical writing, it marks a correction or a superseded instruction. In personal writing, it sometimes marks a thought the writer reconsidered but chose not to delete. Its presence acknowledges the time the text was written in.</p>
+<p>Inline <code>code</code> marks technical terms, file paths, configuration values, and command names. It shifts the reader into a different register for a moment, then returns them to the prose.</p>
+<h4 id="links-and-references">Links and References<a class="heading-anchor" aria-label="Copy heading link" href="#links-and-references">↗</a></h4>
+<p><a href="https://example.com" target="_blank" rel="noopener noreferrer">The shape of a link</a> inside a paragraph is a small interruption. The underline signals that the text is a pointer, not just a word. Lipi uses a muted border-colour underline at rest, and shifts to the primary accent on hover. The goal is that links are findable without being distracting.</p>
+<hr>
+<h2 id="the-quotation-in-context">The Quotation in Context<a class="heading-anchor" aria-label="Copy heading link" href="#the-quotation-in-context">↗</a></h2>
+<p>A blockquote is borrowed authority. It says: someone else said this, and it was worth preserving. The convention is to indent it, to set it off from the surrounding prose, to give it a left border that functions as a speaker mark.</p>
+<blockquote>
+<p>The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.</p>
+</blockquote>
+<p><cite>Marcel Proust</cite></p>
+<p>A pullquote works differently. Where a blockquote imports text from elsewhere, a pullquote lifts a passage from the article itself, enlarges it, and places it as a visual anchor in the flow. It is a magazine convention, and it works best when the quoted sentence is strong enough to stand alone.</p>
+<blockquote class="pullquote">
+Typography is not decoration. It is the architecture of reading.
+</blockquote>
+<hr>
+<h2 id="lists-that-earn-their-place">Lists That Earn Their Place<a class="heading-anchor" aria-label="Copy heading link" href="#lists-that-earn-their-place">↗</a></h2>
+<p>A list is appropriate when the items are genuinely discrete and parallel. When they are not, prose usually serves better. This is a list that earns its place:</p>
+<p>The conditions under which a reader stays on the page:</p>
+<ol>
+<li>The text rewards their attention within the first paragraph.</li>
+<li>The measure is comfortable enough that their eyes move without effort.</li>
+<li>The page does not interrupt them with widgets, banners, or motion.</li>
+<li>The typeface is legible at the size the reader has chosen.</li>
+</ol>
+<p>And a list that does not need to be a list, but would fragment poorly as prose:</p>
+<ul>
+<li>Kyoto in November, when the maple leaves turn without announcement</li>
+<li>The overnight ferry from Osaka to Beppu, the sea visible through a porthole</li>
+<li>A teahouse in the hills above Uji, closed on the day we arrived</li>
+</ul>
+<p>Nested lists are possible, but warrant scrutiny. Use them only when the hierarchy is real:</p>
+<ul>
+<li>Japan
+<ul>
+<li>Kyoto
+<ul>
+<li>Arashiyama</li>
+<li>Gion</li>
+</ul>
+</li>
+<li>Osaka</li>
+</ul>
+</li>
+<li>Portugal
+<ul>
+<li>Lisbon</li>
+<li>Porto</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="code-with-context">Code With Context<a class="heading-anchor" aria-label="Copy heading link" href="#code-with-context">↗</a></h2>
+<p>A code block is not a footnote. It is a primary element of technical writing, and it should render with as much care as a paragraph. Lipi uses Shiki for syntax highlighting and preserves the warm neutral palette across light and dark modes.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ts"><code><span class="line"><span style="color:#6A737D">// src/content.config.ts</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> postsCollection</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> defineCollection</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#B392F0">  schema</span><span style="color:#E1E4E8">: ({ </span><span style="color:#FFAB70">image</span><span style="color:#E1E4E8"> }) </span><span style="color:#F97583">=></span></span>
+<span class="line"><span style="color:#E1E4E8">    z.</span><span style="color:#B392F0">object</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">      title: z.</span><span style="color:#B392F0">string</span><span style="color:#E1E4E8">(),</span></span>
+<span class="line"><span style="color:#E1E4E8">      description: z.</span><span style="color:#B392F0">string</span><span style="color:#E1E4E8">(),</span></span>
+<span class="line"><span style="color:#E1E4E8">      published: z.coerce.</span><span style="color:#B392F0">date</span><span style="color:#E1E4E8">(),</span></span>
+<span class="line"><span style="color:#E1E4E8">      tags: z.</span><span style="color:#B392F0">array</span><span style="color:#E1E4E8">(z.</span><span style="color:#B392F0">string</span><span style="color:#E1E4E8">()).</span><span style="color:#B392F0">optional</span><span style="color:#E1E4E8">(),</span></span>
+<span class="line"><span style="color:#E1E4E8">      draft: z.</span><span style="color:#B392F0">boolean</span><span style="color:#E1E4E8">().</span><span style="color:#B392F0">default</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">),</span></span>
+<span class="line"><span style="color:#E1E4E8">    }),</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<p>The filename in the code fence (<code>ts</code> followed by the path) renders as a label above the block. Use it when the path is meaningful to the reader: when you are telling them which file to open, not just illustrating a concept.</p>
+<hr>
+<h2 id="tables-for-structured-comparison">Tables for Structured Comparison<a class="heading-anchor" aria-label="Copy heading link" href="#tables-for-structured-comparison">↗</a></h2>
+<p>A table is justified when the data has two or more meaningful axes. A table used to present a single list with labels is usually a list in disguise.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Element</th><th>When to use</th><th>When to reach for prose instead</th></tr></thead><tbody><tr><td>Blockquote</td><td>External sources, borrowed authority</td><td>Short paraphrases that fit the flow</td></tr><tr><td>Table</td><td>Structured comparison across two axes</td><td>Single-axis data with no cross-reference</td></tr><tr><td>Footnote</td><td>Tangential facts that would interrupt the sentence</td><td>Essential context that belongs in the body</td></tr><tr><td>List</td><td>Genuinely discrete, parallel items</td><td>Items with natural connective tissue between them</td></tr></tbody></table>
+<hr>
+<h2 id="the-figure-and-its-caption">The Figure and Its Caption<a class="heading-anchor" aria-label="Copy heading link" href="#the-figure-and-its-caption">↗</a></h2>
+<p>A figure is an image with context. The caption is not a description of what the image shows; the reader can see that. The caption explains why the image is there, or what to notice.</p>
+<p>The syntax in Lipi is standard markdown image syntax inside a <code>&#x3C;figure></code> element:</p>
+<figure>
+  <img src="/placeholder.jpg" alt="The stone lanterns at Fushimi Inari, photographed at dusk with the path behind them still warm from the day.">
+  <figcaption>Fushimi Inari, Kyoto. The lanterns at the base of the mountain are the oldest; the ones near the summit are more recent dedications.</figcaption>
+</figure>
+<hr>
+<h2 id="definition-lists">Definition Lists<a class="heading-anchor" aria-label="Copy heading link" href="#definition-lists">↗</a></h2>
+<p>Definition lists are a publishing convention that HTML supports natively but markdown largely ignores. In Lipi, you can use raw HTML for definitions:</p>
+<dl>
+  <dt>Measure</dt>
+  <dd>The width of a line of type, expressed in characters or physical units. The comfortable reading measure for body text falls between 45 and 75 characters per line.</dd>
+  <dt>Leading</dt>
+  <dd>The vertical distance between baselines, named after the strips of lead used to separate lines of type in hand composition. In CSS, this is line-height.</dd>
+  <dt>Tracking</dt>
+  <dd>The uniform adjustment of spacing between all letters in a word or passage, as distinct from kerning, which is the adjustment of space between specific letter pairs.</dd>
+</dl>
+<hr>
+<h2 id="footnotes">Footnotes<a class="heading-anchor" aria-label="Copy heading link" href="#footnotes">↗</a></h2>
+<p>Footnotes are a device for honesty.<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup> They acknowledge that a sentence has more to say than the body can hold without interrupting itself. Used well, they extend the text for readers who want more without burdening readers who do not.<sup><a href="#user-content-fn-2" id="user-content-fnref-2" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup></p>
+<hr>
+<h2 id="the-horizontal-rule">The Horizontal Rule<a class="heading-anchor" aria-label="Copy heading link" href="#the-horizontal-rule">↗</a></h2>
+<p>The <code>---</code> rule is a section break: a breath between topics that do not warrant a heading. Use it when the material shifts register or subject without requiring a new structural marker. It is quieter than a heading and more deliberate than a blank line.</p>
+<p>The rule above this paragraph closes the list of elements and returns the essay to its conclusion.</p>
+<hr>
+<p>Typography does not make writing good. But it can make good writing readable, and readable writing is more likely to be read to the end. Every element in this reference exists to serve that purpose: not to display Lipi’s features, but to give the words the best possible conditions for being met.</p>
+<section data-footnotes="" class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes<a class="heading-anchor" aria-label="Copy heading link" href="#footnote-label">↗</a></h2>
+<ol>
+<li id="user-content-fn-1">
+<p>And, occasionally, for humour. The footnote as comic register is a long tradition, from Gibbon to Pratchett. <a href="#user-content-fnref-1" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+</li>
+<li id="user-content-fn-2">
+<p>Lipi renders footnotes at the bottom of the post, linked from the inline marker. The styling is restrained: a small horizontal rule, then the note text in a slightly reduced size, clearly connected to its parent sentence. <a href="#user-content-fnref-2" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+</li>
+</ol>
+</section>
+ <hr> </div> <!-- Galley -->  </article>   <!-- Tags --> <div class="flex flex-wrap items-baseline gap-3"> <div class="flex flex-col gap-2"> <span class="font-code text-sm font-medium uppercase tracking-[0.15em] text-muted-foreground"> filed under </span>  </div> <a href="/tags/markdown" class="text-sm underline font-ui text-muted-foreground link-hover"> markdown </a><a href="/tags/typography" class="text-sm underline font-ui text-muted-foreground link-hover"> typography </a><a href="/tags/writing" class="text-sm underline font-ui text-muted-foreground link-hover"> writing </a> </div> <section class="flex flex-row mt-4 gap-2 text-muted-foreground text-sm font-ui items-baseline"> <button id="copy-link" type="button" class="group inline-cta text-muted-foreground hover:text-foreground items-center"> <span class="inline-cta-line group-hover:w-16"></span>
+Copy Link
+</button> <!-- <div class="flex items-center gap-4 text-sm font-ui"> --> <!-- {shareLinks.map((link) => (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-muted-foreground hover:text-foreground inline-flex min-h-10 items-center transition-colors"
+      >
+        {link.label}
+      </a>
+    ))} --> <!-- </div> --> </section> <script type="module">function n(){const t=document.querySelector("#copy-link");t&&(t.onclick=async()=>{try{await navigator.clipboard.writeText(window.location.href);const e=t.textContent;t.textContent="Copied",setTimeout(()=>{t.textContent=e},2e3)}catch{}})}n();document.addEventListener("astro:after-swap",n);</script> <div class="divider"></div> </section>
+  
+  
+  
+  
+
+  
+  
+  
+    <section class="flex flex-col"> <nav class="post-navigation my-2" aria-label="Post navigation">  <div class="post-nav flex flex-row flex-wrap gap-4 text-sm"> <a href="/posts/adding-images/adding-images" class="group flex flex-1 flex-col gap-1 no-underline transition-colors"> <div class="flex items-center justify-start gap-2 group inline-cta text-muted-foreground">
+Previous Article
+</div> <span class="text-base md:text-lg font font-medium font-content leading-snug text-foreground link-hover"> Images and Galleries </span> </a> <a href="/posts/colour-schemes" class="group flex flex-1 flex-col gap-1 text-right no-underline transition-colors"> <div class="flex items-center justify-end gap-2 group inline-cta text-muted-foreground">
+Next Article
+</div> <span class="text-base md:text-lg font-medium font-content leading-snug text-foreground link-hover"> Colour Schemes </span> </a> </div> </nav> <div class="divider"></div> </section>
+    <section class="my-2 py-2"> <div class="flex flex-col gap-2"> <span class="font-code text-sm font-medium uppercase tracking-[0.15em] text-muted-foreground"> More like this </span>  </div> <div class="flex flex-col space-y-2 mt-4"> <div class="flex flex-row items-baseline justify-between py-1 first:pt-0 gap-x-3 text-muted-foreground"> <a href="/posts/introducing-lipi" class="no-underline hover:text-primary"> <h2 class="text-balance text-base md:text-lg font-medium text-balance leading-snug text-foreground 
+    transition-colors duration-150 hover:text-primary hover:translate-x-2 transition-transform ease-fluid" data-astro-transition-scope="astro-lclrylfl-2">Introducing Lipi</h2> </a> <div class="flex flex-row shrink-0 gap-3 text-xs font-ui text-right"> <span> Meta </span> <time datetime="2026-05-26T00:00:00.000Z" class="tabular-nums"> May 2026 </time>   </div> </div><div class="flex flex-row items-baseline justify-between py-1 first:pt-0 gap-x-3 text-muted-foreground"> <a href="/posts/adding-new-posts" class="no-underline hover:text-primary"> <h2 class="text-balance text-base md:text-lg font-medium text-balance leading-snug text-foreground 
+    transition-colors duration-150 hover:text-primary hover:translate-x-2 transition-transform ease-fluid" data-astro-transition-scope="astro-lclrylfl-3">Adding New Posts</h2> </a> <div class="flex flex-row shrink-0 gap-3 text-xs font-ui text-right"> <span> Guide </span> <time datetime="2026-05-20T00:00:00.000Z" class="tabular-nums"> May 2026 </time>   </div> </div><div class="flex flex-row items-baseline justify-between py-1 first:pt-0 gap-x-3 text-muted-foreground"> <a href="/posts/adding-images/adding-images" class="no-underline hover:text-primary"> <h2 class="text-balance text-base md:text-lg font-medium text-balance leading-snug text-foreground 
+    transition-colors duration-150 hover:text-primary hover:translate-x-2 transition-transform ease-fluid" data-astro-transition-scope="astro-lclrylfl-4">Images and Galleries</h2> </a> <div class="flex flex-row shrink-0 gap-3 text-xs font-ui text-right"> <span> Guide </span> <time datetime="2026-05-14T00:00:00.000Z" class="tabular-nums"> May 2026 </time>   </div> </div><div class="flex flex-row items-baseline justify-between py-1 first:pt-0 gap-x-3 text-muted-foreground"> <a href="/posts/configuring-lipi" class="no-underline hover:text-primary"> <h2 class="text-balance text-base md:text-lg font-medium text-balance leading-snug text-foreground 
+    transition-colors duration-150 hover:text-primary hover:translate-x-2 transition-transform ease-fluid" data-astro-transition-scope="astro-lclrylfl-5">Configuring Lipi</h2> </a> <div class="flex flex-row shrink-0 gap-3 text-xs font-ui text-right"> <span> Guide </span> <time datetime="2026-05-24T00:00:00.000Z" class="tabular-nums"> May 2026 </time>   </div> </div> </div> </section> </main> 
+    <footer class="border-border mt-12 border-t py-8 "> <div class="app-layout"> <div class="flex flex-col items-center"> <span class="block mb-3 text-xl font-semibold tracking-tight"> Yingxuan Eng<span class="text-primary font-normal">.</span> </span> <span class="font-code text-muted-foreground text-balance tracking-wide text-sm text-center leading-relaxed">A personal publication &middot; Travels &middot; Technology<br>And everyday notes</span>  </div> </div> </footer>
+   <!-- <Footer /> --> <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top" hidden> <svg width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="size-5 text-muted-foreground" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" /><path d="m6 15 6-6 6 6" /></svg> </button> <script type="module">const e=document.getElementById("scroll-to-top");if(!e)throw new Error("scroll-to-top button not found");const t=document.createElement("div");t.style.cssText="position:absolute;top:0;left:0;height:1px;width:1px;pointer-events:none;";document.body.prepend(t);const n=new IntersectionObserver(([o])=>{e.hidden=o.isIntersecting},{threshold:0,rootMargin:"400px 0px 0px 0px"});n.observe(t);e.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})});</script> <!-- Additional page-specific scripts --> 
+    <div class="reading-progress-bar" aria-hidden="true" data-astro-cid-kw4rgypl></div>
+    <script type="module" src="/_astro/GalleryInit.astro_astro_type_script_index_0_lang.Qwu85Vz1.js"></script>
+   <script>
+  document.addEventListener(
+  "click",
+  async (event) => {
+    const target = event.target;
+
+    if (
+      target instanceof HTMLAnchorElement &&
+      target.classList.contains(
+        "heading-anchor"
+      )
+    ) {
+      event.preventDefault();
+
+      const url = new URL(
+        target.href
+      );
+
+      try {
+        await navigator.clipboard.writeText(
+          url.toString()
+        );
+
+        const original =
+          target.textContent;
+
+        target.textContent = "✓";
+
+        setTimeout(() => {
+          target.textContent =
+            original;
+        }, 2000);
+
+        history.replaceState(
+          null,
+          "",
+          url.hash
+        );
+      } catch (_) {}
+    }
+  }
+);
+</script> <script type="module">const n="theme",o="light",c="dark";let t=window.__theme?.value??a();function a(){const e=localStorage.getItem(n);return e||(window.matchMedia("(prefers-color-scheme: dark)").matches?c:o)}function r(e){document.documentElement.setAttribute("data-theme",e),document.documentElement.setAttribute("data-pf-theme",e),document.documentElement.style.colorScheme=e,window.__theme={value:e},d()}function d(e){const u=getComputedStyle(document.documentElement).getPropertyValue("--background").trim();document.querySelector("meta[name='theme-color']")?.setAttribute("content",u)}function l(e){localStorage.setItem(n,e)}function i(){t=t===o?c:o,r(t),l(t)}function s(){const e=document.querySelector("#theme-toggle");e&&(e.onclick=i)}function m(){r(t),s()}m();document.addEventListener("astro:after-swap",m);window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",({matches:e})=>{localStorage.getItem(n)||(t=e?c:o,r(t))});</script><pagefind-modal></pagefind-modal> </body> </html>
